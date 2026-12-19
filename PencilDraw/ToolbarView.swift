@@ -1,6 +1,67 @@
 import SwiftUI
 import PencilKit
 
+struct TopToolbarView: View {
+    let onGallery: () -> Void
+    let onBackgrounds: () -> Void
+    let onSave: () -> Void
+    let onExport: () -> Void
+    let onNew: () -> Void
+
+    var body: some View {
+        HStack(spacing: 16) {
+            Button(action: onNew) {
+                Image(systemName: "doc.badge.plus")
+                    .font(.system(size: 22))
+                    .foregroundColor(.white)
+                    .frame(width: 50, height: 50)
+                    .background(Color.orange)
+                    .cornerRadius(12)
+            }
+
+            Button(action: onGallery) {
+                Image(systemName: "folder")
+                    .font(.system(size: 22))
+                    .foregroundColor(.white)
+                    .frame(width: 50, height: 50)
+                    .background(Color.purple)
+                    .cornerRadius(12)
+            }
+
+            Button(action: onBackgrounds) {
+                Image(systemName: "photo.on.rectangle.angled")
+                    .font(.system(size: 22))
+                    .foregroundColor(.white)
+                    .frame(width: 50, height: 50)
+                    .background(Color.teal)
+                    .cornerRadius(12)
+            }
+
+            Spacer()
+
+            Button(action: onSave) {
+                Image(systemName: "square.and.arrow.down")
+                    .font(.system(size: 22))
+                    .foregroundColor(.white)
+                    .frame(width: 50, height: 50)
+                    .background(Color.green)
+                    .cornerRadius(12)
+            }
+
+            Button(action: onExport) {
+                Image(systemName: "square.and.arrow.up")
+                    .font(.system(size: 22))
+                    .foregroundColor(.white)
+                    .frame(width: 50, height: 50)
+                    .background(Color.blue)
+                    .cornerRadius(12)
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 16)
+    }
+}
+
 struct ToolbarView: View {
     @ObservedObject var layerManager: LayerManager
     @Binding var showingLayerPanel: Bool

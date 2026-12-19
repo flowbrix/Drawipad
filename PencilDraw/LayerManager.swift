@@ -74,4 +74,19 @@ class LayerManager: ObservableObject {
         guard let id = activeLayerId else { return }
         updateDrawing(PKDrawing(), forLayerId: id)
     }
+
+    // MARK: - Project Loading
+
+    func loadProject(layers newLayers: [LayerModel]) {
+        layers = newLayers
+        activeLayerId = layers.first?.id
+        if layers.isEmpty {
+            addLayer(named: "Calque 1")
+        }
+    }
+
+    func resetProject() {
+        layers = []
+        addLayer(named: "Calque 1")
+    }
 }

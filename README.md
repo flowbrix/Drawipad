@@ -1,19 +1,62 @@
 # PencilDraw — Application de dessin iPad pour enfants
 
-Une application de dessin simple et intuitive pour iPad, optimisée pour l'Apple Pencil, avec support des calques.
+Une application de dessin complète pour iPad, optimisée pour l'Apple Pencil, avec calques, coloriages, galerie et mode tracer.
 
 ## Fonctionnalités
 
+### Dessin
 - **Support natif Apple Pencil** : pression, inclinaison, rejet de la paume
 - **Outils Apple natifs** : stylo, marqueur, crayon, gomme, lasso, règle (via PKToolPicker)
 - **Couleurs illimitées** : sélecteur de couleurs Apple intégré
-- **Calques** : jusqu'à 10 calques superposés
-  - Ajouter / supprimer des calques
-  - Afficher / masquer un calque
-  - Verrouiller / déverrouiller un calque
-  - Réorganiser l'ordre des calques
-- **Interface enfant-friendly** : gros boutons colorés, navigation simple
 - **Annuler / Rétablir** : gestures Apple natives (tap à 2 doigts / 3 doigts)
+
+### Calques
+- Jusqu'à **10 calques** superposés
+- Ajouter / supprimer des calques
+- Afficher / masquer un calque (icône œil)
+- Verrouiller / déverrouiller un calque (icône cadenas)
+- Réorganiser l'ordre des calques (appui long)
+
+### Pages de coloriage
+- **8 modèles intégrés** : maison, fleur, poisson, étoile, voiture, chat, arc-en-ciel, fusée
+- Les modèles s'affichent en arrière-plan, l'enfant colorie par-dessus
+- Parfait pour l'apprentissage du coloriage
+
+### Mode Tracer
+- **Importer une image** depuis les Photos
+- L'image s'affiche en **transparence (30%)** en arrière-plan
+- L'enfant dessine par-dessus pour apprendre à tracer
+- Fonctionne aussi avec les modèles de coloriage en transparence
+
+### Galerie
+- **Sauvegarder** les dessins sur l'iPad
+- **Galerie visuelle** avec miniatures de chaque dessin
+- **Charger** un dessin sauvegardé pour continuer
+- **Supprimer** des dessins (appui long)
+- Sauvegarde automatique des calques, de l'arrière-plan et du mode tracer
+
+### Export
+- **Export PNG** : image haute résolution (2048×2048)
+- **Export PDF** : document A4 prêt à imprimer
+- Partage via AirDrop, Mail, Messages, Files, Photos...
+
+## Interface
+
+### Barre du haut
+| Bouton | Couleur | Action |
+|---|---|---|
+| 📄+ | Orange | Nouveau dessin |
+| 📁 | Violet | Ouvrir la galerie |
+| 🖼️ | Turquoise | Arrière-plans (coloriages / tracer) |
+| ⬇️ | Vert | Sauvegarder le dessin |
+| ⬆️ | Bleu | Exporter (PNG / PDF) |
+
+### Barre du bas
+| Bouton | Couleur | Action |
+|---|---|---|
+| 🔲 | Bleu | Panneau des calques |
+| ➕ | Vert | Ajouter un calque |
+| 🗑️ | Rouge | Effacer le calque actif |
 
 ## Prérequis
 
@@ -45,14 +88,7 @@ Une application de dessin simple et intuitive pour iPad, optimisée pour l'Apple
    - `ContentView.swift` (clic droit > Delete > Move to Trash)
    - `PencilDrawApp.swift` (clic droit > Delete > Move to Trash)
 
-2. Glissez-déposez **tous** les fichiers `.swift` de ce repository dans le dossier `PencilDraw` du navigator Xcode :
-   - `PencilDrawApp.swift`
-   - `ContentView.swift`
-   - `LayerModel.swift`
-   - `LayerManager.swift`
-   - `DrawingCanvasView.swift`
-   - `ToolbarView.swift`
-   - `LayerPanelView.swift`
+2. Glissez-déposez **tous** les fichiers `.swift` du dossier `PencilDraw/` de ce repository dans le dossier `PencilDraw` du navigator Xcode
 
 3. Dans la boîte de dialogue qui apparaît, assurez-vous que :
    - **Copy items if needed** est **coché**
@@ -96,19 +132,46 @@ Une application de dessin simple et intuitive pour iPad, optimisée pour l'Apple
   - **Œil** : afficher/masquer le calque
   - **Cadenas** : verrouiller/déverrouiller le calque
   - **Appui long** : options (monter, descendre, supprimer)
-- Appuyez sur le bouton **rouge** (poubelle) pour effacer le calque actif
+
+### Colorier
+- Appuyez sur le bouton **turquoise** (arrière-plans) en haut
+- Choisissez un modèle dans l'onglet **Coloriages**
+- Le modèle apparaît en arrière-plan, coloriez par-dessus !
+
+### Tracer
+- Appuyez sur le bouton **turquoise** (arrière-plans) en haut
+- Allez dans l'onglet **Tracer**
+- Appuyez sur **Choisir une image** pour importer depuis vos Photos
+- L'image apparaît en transparence, dessinez par-dessus !
+
+### Sauvegarder
+- Appuyez sur le bouton **vert** (⬇️) en haut
+- Donnez un nom à votre dessin
+- Retrouvez-le dans la **galerie** (bouton violet 📁)
+
+### Exporter
+- Appuyez sur le bouton **bleu** (⬆️) en haut
+- Choisissez **PNG** (image) ou **PDF** (document)
+- Partagez via AirDrop, Mail, Files, Photos...
 
 ## Structure du code
 
 | Fichier | Description |
 |---|---|
 | `PencilDrawApp.swift` | Point d'entrée de l'application |
-| `ContentView.swift` | Vue principale, assemble canvas + toolbar + panneau calques |
+| `ContentView.swift` | Vue principale, coordonne tout |
 | `LayerModel.swift` | Modèle de données d'un calque |
-| `LayerManager.swift` | Gestionnaire d'état des calques (ObservableObject) |
+| `LayerManager.swift` | Gestionnaire d'état des calques |
 | `DrawingCanvasView.swift` | Wrapper SwiftUI autour de `PKCanvasView` |
-| `ToolbarView.swift` | Barre d'outils avec gros boutons colorés |
+| `ToolbarView.swift` | Barres d'outils (haut et bas) |
 | `LayerPanelView.swift` | Panneau latéral de gestion des calques |
+| `ProjectModel.swift` |Modèles de données pour la sauvegarde |
+| `ProjectManager.swift` | Sauvegarde/chargement sur disque |
+| `ExportManager.swift` | Export PNG/PDF |
+| `ColoringPages.swift` | 8 modèles de coloriage dessinés en code |
+| `ColoringPagesView.swift` | Sélecteur d'arrière-plans |
+| `GalleryView.swift` | Galerie des dessins sauvegardés |
+| `ShareSheet.swift` | Share sheet, image picker, dialogue de sauvegarde |
 
 ## Technologies utilisées
 
@@ -118,6 +181,8 @@ Une application de dessin simple et intuitive pour iPad, optimisée pour l'Apple
   - `PKToolPicker` : palette d'outils native Apple
   - `PKDrawing` : représentation vectorielle du dessin
   - `PKInkingTool` : outils de dessin (stylo, marqueur, crayon)
+- **PhotosUI** : sélection d'images pour le mode tracer
+- **Core Graphics** : rendu des modèles de coloriage et exports
 
 ## Licence
 
