@@ -1,0 +1,32 @@
+# PencilDraw
+
+name: PencilDraw
+options:
+  bundleIdPrefix: com.pencildraw
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  PencilDraw:
+    type: application
+    platform: iOS
+    sources:
+      - path: PencilDraw
+    info:
+      path: PencilDraw/Info.plist
+      properties:
+        CFBundleDisplayName: PencilDraw
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.pencildraw.PencilDraw
+      TARGETED_DEVICE_FAMILY: "1,2"
+      SWIFT_VERSION: "5.0"
